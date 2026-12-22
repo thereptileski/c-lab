@@ -31,6 +31,10 @@ int main(void) {
   for (uint8_t i = 0; i < 40; i++) {
     printf("%f\n", p[i]);
   }
+
+  // free the space, new_p was copied to a p so they both have the same value;
+  // they both point to the same chunk of memory and there is only one chunk. So
+  // when i free i could actually free either of them for the same effect
   free(p);
 
   return 0;
