@@ -4,14 +4,14 @@
 
 int main(void) {
   // allocate space for 20 floats
-  float *p = malloc(sizeof *p * 20);
+  float *p = malloc(sizeof(float) * 20);
 
   // assign fractional values 0.0-1.0
   for (uint8_t i = 0; i < 20; i++) {
     p[i] = i / 40.0;
   };
   // wait, now I actually want make this an array of 40 elements!
-  float *new_p = realloc(p, sizeof *p * 40);
+  float *new_p = realloc(p, sizeof(float) * 40);
 
   // check to see if we successfully reallocated
   if (new_p == NULL) {
