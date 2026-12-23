@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 //structure we will sort
 struct animal {
@@ -6,8 +7,19 @@ struct animal {
   int legs_count;
 };
 
-int compare(const void *elem1, const void *elem2){
-  printf("elem1: %d, elem2: %d", elem1, elem2);
+int compare_by_legs_count(const void *elem1, const void *elem2){
+  const struct animal *animal1 = elem1;
+  const struct animal *animal2 = elem2;
+  
+  if(animal1->legs_count > animal2->legs_count){
+    return 1;
+  }
+  
+  if(animal1->legs_count < animal2->legs_count){
+    return -1;
+  }
+
+  return 0;
 }
 
 int main(void){
@@ -16,8 +28,12 @@ int main(void){
     {.name="Dog", .legs_count=4},
     {.name="Cat", .legs_count=4},
     {.name="Firefly", .legs_count=6},
-    {.name="Cow", .legs_count=4}
+    {.name="Human", .legs_count=2}
   };
 
-  printf("Firefly: {.name=%s, .legs_count=%d } \n", a[2].name, a[2].legs_count);
+  qsort(a,4, sizeof(struct animal), compare_by_legs_count);
+
+  printf("Least legs have: {.name=%s, .legs_count=%d } \n", a[0].name, a[0].legs_count);
+
+  return 0;
 }
