@@ -15,8 +15,8 @@ int main(void) {
 
   // check to see if we successfully reallocated
   if (new_p == NULL) {
-    printf("Error reallocating\n"); // TODO: find out what are the steps in real
-                                    // apps in case of this error
+    printf("Error reallocating\n");
+    return 1;
   }
 
   // if we did, just reasign p
