@@ -5,7 +5,6 @@
 //
 // returns a pointer to the line
 // returns NULL on EOF or error
-// keeps the newline
 char *read_line(FILE *fp) {
   int offset = 0;   // index next char goes to the buffer
   int bufsize = 4;  // prefebably power of 2 initial size
