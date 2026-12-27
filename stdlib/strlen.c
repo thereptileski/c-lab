@@ -20,4 +20,4 @@ int main(void) {
     printf("%d\n", my_strlen("Playful penguins"));
     printf("%d\n", my_strlen(s));
     printf("%d\n", my_strlen(t));
-};
+}
